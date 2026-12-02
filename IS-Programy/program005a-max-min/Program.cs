@@ -72,29 +72,53 @@ while(again.ToLower() == "a")
     int min = myRandNumbs[0];
     int posMax = 0;
     int posMin = 0;
+    int countMax = 1;
+    int countMin = 1;
+    string positionsMax = "0";
+    string positionsMin = "0";
 
     for(int i = 1; i < n; i++)
     {
         if(myRandNumbs[i] > max)
         {
             max = myRandNumbs[i];
-            posMax = i;    
+            posMax = i;
+            countMax = 1;
+            positionsMax = i.ToString();    
+        }
+        else if(myRandNumbs[i] == max)
+        {
+            countMax++;
+            positionsMax += ", " + i;
         }
 
         if(myRandNumbs[i] < min)
         {
            min = myRandNumbs[i];
            posMin = i;
+           countMin = 1;
+           positionsMin = i.ToString();
 
         }
+        else if(myRandNumbs[i] == min)
+        {
+            countMin++;
+            positionsMin += ", " + i;
+        }
     }
+    
 
     Console.WriteLine();
     Console.WriteLine("===================================================================");
     Console.WriteLine($"Max: {max}");
     Console.WriteLine($"pozice prvního max: {posMax}");
+    Console.WriteLine($"Počet maximálních hodnot: {countMax}");
+    Console.WriteLine($"Pozice všech maximálních prvků: {positionsMax}");
+
     Console.WriteLine($"min: {min}");
     Console.WriteLine($"pozice prvního min: {posMin}");
+    Console.WriteLine($"Počet minimálních hodnot: {countMin}");
+    Console.WriteLine($"Pozice všech minimálních prvků: {positionsMin}");
     Console.WriteLine("===================================================================");
     Console.WriteLine();
 
@@ -119,6 +143,8 @@ while(again.ToLower() == "a")
             {
                 // dolní polovina            DU+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                 // pro dolní polovinu musím navíc řešit, zda je max liché nebo sudé
+                spaces = max - 1 - i;
+                stars = max - (2 * spaces);
             }
             
             // Vykreslení mezer
